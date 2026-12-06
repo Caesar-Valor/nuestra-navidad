@@ -195,13 +195,45 @@ button.peli-img:hover { transform: translateY(-4px) scale(1.03); border-color: v
 .resultado-img.comida { aspect-ratio: auto; width: auto; overflow: visible; box-shadow: none; font-size: 9rem; line-height: 1; }
 .resultado-tipo { font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--oro); }
 
-/* ---------- Pantallas estrechas (celular) ---------- */
+/* ---------- Teléfono (pantalla vertical): arriba el árbol y las esferas, abajo el título y la comida ---------- */
 @media (max-aspect-ratio: 1/1) {
-  .titulo { top: 3vh; left: 6vw; right: 6vw; transform: none; max-width: none; text-align: center; }
-  body.saliendo .titulo { transform: translateY(-3vh); }
-  .titulo-sub, .titulo-ayuda { display: none; }
-  .comida-menu { margin: 1rem auto 0; }
-  .escena { left: 0; right: 0; height: auto; width: 100vw; }
+  .menu { display: flex; flex-direction: column; align-items: center; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+  body.saliendo .menu { overflow: hidden; }
+  /* la escena es más ancha que la pantalla y se corre a la izquierda: así las esferas quedan grandes
+     y del árbol se ve la parte de la derecha */
+  .escena { order: 1; position: relative; right: auto; bottom: auto; flex: none;
+    width: 131vw; height: auto; margin-left: -31vw; margin-bottom: -27vw; }
+  .titulo { order: 2; position: relative; left: auto; top: auto; transform: none; max-width: none; width: 100%;
+    padding: 0 5vw 6vh; text-align: center; z-index: 1;
+    background: linear-gradient(180deg, rgba(5,8,12,0) 0, rgba(5,8,12,.55) 9rem); }
+  body.saliendo .titulo { transform: translateY(3vh); }
+  .titulo-script { font-size: 2.6rem; }
+  .titulo h1 { font-size: 4.2rem; }
+  .titulo-sub { font-size: 1rem; margin-top: .6rem; }
+  .titulo-ayuda { display: none; }
+  .comida-menu { margin: 1.2rem auto 0; max-width: 34rem; text-align: left; }
+  .cm-ruleta { gap: 1rem; }
+  .rueda.rueda-comida { width: 40vw; max-width: 200px; }
+  .rueda.rueda-comida .rueda-girar { font-size: .85rem; }
+  /* en las esferas chicas, el estado (candado, días) no cabe: solo número y fecha */
+  .esfera.chica .esfera-estado { display: none; }
+  .esfera-num { font-size: max(calc(var(--d) * .2), 10px); }
+  .esfera-fecha { font-size: max(calc(var(--d) * .1), 8px); }
+  .silencio { width: 46px; height: 46px; font-size: 1.3rem; top: 2vh; right: 4vw; }
+  .silencio.completa { right: calc(4vw + 56px); }
+
+  /* la noche: el título baja para no chocar con los botones de arriba */
+  .noche { padding: 76px 4vw 4vh; gap: 1.4vh; }
+  .volver { top: 2vh; left: 4vw; font-size: .95rem; padding: .55rem .9rem; }
+  .boleto h2 { font-size: 2.3rem; }
+  .boleto-frase { font-size: .95rem; }
+  .rueda { width: min(78vw, 46vh); }
+  .rueda-girar { font-size: 1rem; }
+  .lista { gap: 4vw; }
+  .peli { width: 42vw; }
+  .peli h4 { font-size: 1rem; }
+  .modal-caja h3 { font-size: 1.8rem; }
+  .resultado-img { width: 84vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {

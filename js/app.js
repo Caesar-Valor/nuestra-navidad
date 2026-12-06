@@ -196,10 +196,12 @@
       b.setAttribute('aria-disabled', st === 'cerrada' ? 'true' : 'false');
       b.innerHTML = '<span class="esfera-num">Noche ' + no.n + '</span><span class="esfera-fecha">' + fechaCorta(no.fecha) + '</span>' + (txt ? '<span class="esfera-estado">' + txt + '</span>' : '');
       b.setAttribute('aria-label', 'Noche ' + no.n + ', ' + fechaLarga(no.fecha) + (txt ? ', ' + txt.replace(/^\W+/, '') : ''));
-      b.style.setProperty('--d', b.offsetWidth + 'px');
+      tamEsfera(b);
     });
   }
-  addEventListener('resize', function () { Object.keys(botones).forEach(function (k) { botones[k].style.setProperty('--d', botones[k].offsetWidth + 'px'); }); });
+  // el texto sigue al tamaño de la esfera; en las muy chicas (teléfono) no cabe el estado
+  function tamEsfera(b) { b.style.setProperty('--d', b.offsetWidth + 'px'); b.classList.toggle('chica', b.offsetWidth < 95); }
+  addEventListener('resize', function () { Object.keys(botones).forEach(function (k) { tamEsfera(botones[k]); }); });
 
   /* ---------- Comida: solo en el menú, con su ruleta siempre a la vista ---------- */
   function comidaDe(no) { return no.comida || (E.noches[no.n] && E.noches[no.n].comida) || null; }
