@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra Navidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Karla:wght@400..700&family=Playfair+Display:ital,wght@0,500..800;1,500..700&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- Fondo de todo: el video, siempre detrás (cada noche puede poner su imagen encima) -->
+<video class="fondo" id="fondo" src="media/fondo.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+<div class="fondo-noche" id="fondo-noche" aria-hidden="true"></div>
+<div class="tinte" id="tinte" aria-hidden="true"></div>
+<canvas class="efecto" id="efecto" aria-hidden="true"></canvas>
+<audio id="musica" src="media/menu.mp3" loop preload="auto"></audio>
+
+<!-- Menú: título, la comida, el árbol con luces y las 4 esferas -->
+<main class="menu" id="menu">
+  <header class="titulo">
+    <p class="titulo-script">Nuestra</p>
+    <h1>Navidad</h1>
+    <p class="titulo-sub">Cuatro domingos de diciembre,<br>películas y algo rico, juntos.</p>
+    <!-- La comida: solo aquí, con su ruleta -->
+    <section class="comida-menu" id="comida-menu" aria-label="La comida">
+      <div id="cm-hoy"></div>
+      <div class="cm-ruleta" id="cm-ruleta">
+        <div class="rueda rueda-comida">
+          <span class="rueda-flecha" aria-hidden="true"></span>
+          <canvas id="rc-canvas" width="700" height="700"></canvas>
+          <button type="button" class="rueda-girar" id="rc-girar">Girar</button>
+        </div>
+        <div class="cm-texto">
+          <p class="etiqueta" id="cm-cuando"></p>
+          <p class="plato" id="cm-titulo"></p>
+          <p class="pista" id="cm-estado"></p>
+        </div>
+      </div>
+    </section>
+    <p class="titulo-ayuda">Elige una esfera</p>
+  </header>
+  <div class="escena" id="escena"></div>
+</main>
+
+<!-- Una noche: la ruleta y, debajo, la lista de películas -->
+<section class="noche" id="noche" hidden aria-live="polite">
+  <button type="button" class="volver" id="volver">← Volver al árbol</button>
+  <div class="boleto">
+    <p class="boleto-num" id="nc-num"></p>
+    <h2 id="nc-titulo"></h2>
+    <p class="boleto-frase"><span id="nc-fecha"></span> · <span id="nc-frase"></span></p>
+  </div>
+  <div class="rueda" id="nc-rueda">
+    <span class="rueda-flecha" aria-hidden="true"></span>
+    <canvas id="nc-canvas" width="900" height="900"></canvas>
+    <button type="button" class="rueda-girar" id="nc-girar">Girar</button>
+  </div>
+  <p class="rueda-aviso" id="nc-aviso"></p>
+  <ol class="lista" id="nc-lista"></ol>
+  <p class="nota-noche" id="nc-nota"></p>
+</section>
+
+<!-- Resultado de cualquier ruleta -->
+<div class="capa-modal" id="resultado" hidden role="dialog" aria-modal="true" aria-labelledby="re-titulo">
+  <div class="modal-caja resultado">
+    <div class="resultado-img" id="re-img"></div>
+    <p class="resultado-tipo" id="re-tipo"></p>
+    <h3 id="re-titulo"></h3>
+    <div class="botones">
+      <button type="button" class="btn btn-grande" id="re-si">¡Esta!</button>
+      <button type="button" class="btn btn-borde" id="re-otra">Otra (comodín)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Para que suene la música, el navegador necesita un toque primero -->
+<div class="inicio" id="inicio">
+  <p class="titulo-script">Nuestra</p>
+  <p class="inicio-nombre">Navidad</p>
+  <button type="button" class="btn btn-grande" id="comenzar">Comenzar</button>
+</div>
+
+<!-- Pantalla completa (también con la tecla F) y silenciar: la música, los efectos y la ruleta (también con la tecla M) -->
+<button type="button" class="silencio completa" id="completa" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa (F)">⛶</button>
+<button type="button" class="silencio" id="silencio" aria-pressed="false" aria-label="Silenciar el sonido" title="Silenciar (M)">🔊</button>
+
+<div class="cortina" id="cortina" aria-hidden="true"></div>
+
+<script src="js/arbol-datos.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/efectos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
