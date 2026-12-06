@@ -26,3 +26,6 @@ Todo está en `js/datos.js`: películas, comidas, película fija de cada noche, 
 ## Para probar
 - `index.html?probar` abre todas las noches y muestra «Reiniciar todo».
 - `index.html?fecha=2026-12-13` hace como si fuera ese día.
+
+## Al publicar un cambio
+En `index.html`, sube el número de `?v=` de los archivos CSS y JS (por ejemplo de `?v=3` a `?v=4`). Así los teléfonos bajan la versión nueva y no se quedan con la que tenían guardada.
